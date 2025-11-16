@@ -1,0 +1,33 @@
+﻿{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": ".NET Core Docker Launch",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "/app/EmployeeVersionedEFCore.dll",
+      "args": [],
+      "cwd": "/app",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "Now listening on: (https?://\\S+)",
+        "uriFormat": "%s"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ConnectionStrings__DefaultConnection": "Server=localhost;Database=EmployeeDB;User Id=sa;Password=YourPassword;"
+      },
+      "sourceFileMap": {
+        "/src": "${workspaceFolder}"
+      },
+      "pipeTransport": {
+        "pipeProgram": "docker",
+        "pipeArgs": ["exec", "-i", "employee-api-container"],
+        "debuggerPath": "/vsdbg/vsdbg",
+        "pipeCwd": "${workspaceFolder}"
+      }
+    }
+  ]
+}

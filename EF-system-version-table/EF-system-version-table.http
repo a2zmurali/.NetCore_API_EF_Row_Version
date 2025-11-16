@@ -1,0 +1,6 @@
+@EF_system_version_table_HostAddress = http://localhost:5149
+
+GET {{EF_system_version_table_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
